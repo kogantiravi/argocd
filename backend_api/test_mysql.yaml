@@ -1,0 +1,5 @@
+kubectl run mysql-client --rm -it --image=mysql:8.4 --restart=Never -- \
+  mysql -h mysql-0.mysql-headless.default.svc.cluster.local -u admin -pChangeMeAdminPass123! app -e "
+  CREATE TABLE IF NOT EXISTS items (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100));
+  INSERT INTO items (name) VALUES ('first-row');
+  SELECT * FROM items;"
