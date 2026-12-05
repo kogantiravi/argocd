@@ -2,7 +2,7 @@ terraform {
   required_version = ">= 1.5.0"
 
   backend "gcs" {
-    bucket = "YOUR_EXISTING_BUCKET_NAME"
+    bucket = "ravi_bucket_gcs"
     prefix = "gke/cluster"
   }
 
