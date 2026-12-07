@@ -6,7 +6,7 @@ variable "project_id" {
 variable "region" {
   type        = string
   description = "GCP region for the cluster and resources"
-  default     = "us-central1"
+  default     = "us-central1-a"
 }
 
 variable "cluster_name" {
