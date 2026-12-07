@@ -3,3 +3,6 @@ kubectl run mysql-client --rm -it --image=mysql:8.4 --restart=Never -- \
   CREATE TABLE IF NOT EXISTS items (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100));
   INSERT INTO items (name) VALUES ('first-row');
   SELECT * FROM items;"
+
+
+kubectl exec -it mysql-0 -- mysql -u root -pChangeMeRootPass123! -e "SHOW DATABASES;"
