@@ -6,11 +6,14 @@ docker build -t student-api:1.0.0 .
 
 ###push to repo
 REPO_BASE="us-central1-docker.pkg.dev/pivotal-keep-513920-k5/ravi-repo"
-IMAGE_URI="${REPO_BASE}/student-api:1.0.0"
+IMAGE_URI_VERSIONED="${REPO_BASE}/student-api:1.0.0"
+IMAGE_URI_LATEST="${REPO_BASE}/student-api:latest"
 
 gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
-docker tag student-api:1.0.0 "${IMAGE_URI}"
-docker push "${IMAGE_URI}"
+docker tag student-api:1.0.0 "${IMAGE_URI_VERSIONED}"
+docker tag student-api:1.0.0 "${IMAGE_URI_LATEST}"
+docker push "${IMAGE_URI_VERSIONED}"
+docker push "${IMAGE_URI_LATEST}"
 
 
 delpoy API 
