@@ -5,7 +5,7 @@ from sqlalchemy import Column, Integer, String, create_engine
 from sqlalchemy.orm import Session, declarative_base, sessionmaker
 
 # 1. Database Setup (MySQL -> `app` database)
-DATABASE_URL = "mysql+pymysql://admin:ChangeMeAdminPass123!@localhost:3306/app"
+DATABASE_URL = "mysql+pymysql://admin:ChangeMeAdminPass123!@mysql-0.mysql-headless:3306/app"
 
 engine = create_engine(
     DATABASE_URL,
