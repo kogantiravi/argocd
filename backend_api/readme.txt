@@ -1,5 +1,9 @@
 
-deploy db
+deploy db:- from yaml file
+
+build docker image and push to repo 
+docker build -t student-api:1.0.0 .
+
 
 delpoy API 
 
