@@ -6,7 +6,7 @@ docker build -f Dockerfile_refund -t refund-mcp:v1.0.0 .
 set -euo pipefail
 
 REPO_BASE="us-central1-docker.pkg.dev/pivotal-keep-513920-k5/ravi-repo"
-VERSION="1.0.0"
+VERSION="v1.0.0"
 
 gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
 
