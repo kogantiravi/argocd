@@ -24,14 +24,14 @@ curl -X GET "http://34.36.214.197:80/orders/1"
   
 ####Update Order
 # Mark order as paid (required before requesting a refund)
-curl -X PATCH "http://localhost:80/orders/1" \
+curl -X PATCH "http://34.36.214.197:80/orders/1" \
   -H "Content-Type: application/json" \
   -d '{
     "status": "paid"
   }'
 
 # Update quantity while status is still pending
-curl -X PATCH "http://localhost:80/orders/1" \
+curl -X PATCH "http://34.36.214.197:80/orders/1" \
   -H "Content-Type: application/json" \
   -d '{
     "quantity": 3,
@@ -42,7 +42,7 @@ curl -X PATCH "http://localhost:80/orders/1" \
 
 ########################refund##############
 #Create Refund  
-curl -X POST "http://localhost:80/refunds" \
+curl -X POST "http://34.36.214.197:80/refunds" \
   -H "Content-Type: application/json" \
   -d '{
     "order_id": 1,
@@ -54,19 +54,19 @@ curl -X POST "http://localhost:80/refunds" \
 curl -X GET "http://localhost:80/refunds?order_id=1&status=requested"
 
 # Get a single refund by ID
-curl -X GET "http://localhost:80/refunds/1"
+curl -X GET "http://34.36.214.197:80/refunds/1"
 
 
 ##Update Refund
 # Approve or process a refund
-curl -X PATCH "http://localhost:80/refunds/1" \
+curl -X PATCH "http://34.36.214.197:80/refunds/1" \
   -H "Content-Type: application/json" \
   -d '{
     "status": "approved"
   }'
 
 # Reject a refund (excluded from active refunded total)
-curl -X PATCH "http://localhost:80/refunds/1" \
+curl -X PATCH "http://34.36.214.197:80/refunds/1" \
   -H "Content-Type: application/json" \
   -d '{
     "status": "rejected",
