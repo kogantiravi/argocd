@@ -1,5 +1,6 @@
 # 1. Build image locally
-docker build -t orders-refunds-mcp:v1.0.0 .
+docker build -f Dockerfile_orders -t orders-mcp:v1.0.0 .
+docker build -f Dockerfile_refund -t refund-mcp:v1.0.0 .
 
 #!/usr/bin/env bash
 set -euo pipefail
