@@ -34,7 +34,7 @@ spec:
         - name: api
           # Replace with your Artifact Registry image, e.g.:
           # REGION-docker.pkg.dev/PROJECT_ID/REPO/orders-refunds-api:v1.0.0
-          image: orders-refunds-api:latest
+          image: us-central1-docker.pkg.dev/pivotal-keep-513920-k5/ravi-repo/orders-refunds-api:latest
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
