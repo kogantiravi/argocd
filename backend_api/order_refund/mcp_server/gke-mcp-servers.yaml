@@ -23,7 +23,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: orders-mcp
-          image: us-central1-docker.pkg.dev/pivotal-keep-513920-k5/ravi-repo/orders-mcp:1.0.0
+          image: us-central1-docker.pkg.dev/pivotal-keep-513920-k5/ravi-repo/orders-mcp::latest
           imagePullPolicy: IfNotPresent
           command: ["python", "orders_mcp_server.py"]
           ports:
@@ -100,7 +100,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: refunds-mcp
-          image: us-central1-docker.pkg.dev/pivotal-keep-513920-k5/ravi-repo/refund-mcp:1.0.0
+          image: us-central1-docker.pkg.dev/pivotal-keep-513920-k5/ravi-repo/refund-mcp::latest
           imagePullPolicy: IfNotPresent
           command: ["python", "refunds_mcp_server.py"]
           ports:
