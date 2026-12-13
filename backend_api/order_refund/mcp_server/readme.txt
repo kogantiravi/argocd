@@ -10,7 +10,7 @@ VERSION="v1.0.0"
 
 gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
 
-for svc in orders-mcp refunds-mcp; do
+for svc in orders-mcp refund-mcp; do
   IMAGE_URI_VERSIONED="${REPO_BASE}/${svc}:${VERSION}"
   IMAGE_URI_LATEST="${REPO_BASE}/${svc}:latest"
 
