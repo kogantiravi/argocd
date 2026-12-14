@@ -3,7 +3,7 @@ from decimal import Decimal
 from typing import Any, Optional
 
 import httpx
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from starlette.requests import Request
@@ -22,12 +22,7 @@ else:
         allowed_hosts=allowed_hosts,
     )
 
-mcp = FastMCP(
-    "OrdersMCPServer",
-    stateless_http=True,
-    json_response=True,
-    transport_security=transport_security,
-)
+mcp = MCPServer("OrdersMCPServer")
 
 
 # --- Domain Models (mirrored from orders-refunds-api schemas) ---
@@ -150,4 +145,8 @@ async def healthz(_request: Request) -> JSONResponse:
 app = mcp.streamable_http_app()
 
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http")
+    mcp.run(
+        transport="streamable-http",
+        host="0.0.0.0",
+        port=int(os.getenv("PORT", "8000")),
+    )
