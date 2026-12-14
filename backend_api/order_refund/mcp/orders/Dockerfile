@@ -12,8 +12,8 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-COPY mcp-requirements.txt .
-RUN pip install --no-cache-dir -r mcp-requirements.txt
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY orders_mcp_server.py refunds_mcp_server.py ./
 
