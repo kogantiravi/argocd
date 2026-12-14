@@ -3,7 +3,8 @@ from decimal import Decimal
 from typing import Any, Optional
 
 import httpx
-from mcp.server import MCPServer
+from mcp.server.mcpserver import MCPServer
+from mcp.server.transport_security import TransportSecuritySettings
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.requests import Request
 from starlette.responses import JSONResponse
@@ -12,6 +13,16 @@ API_BASE_URL = os.getenv(
     "REFUNDS_API_BASE_URL", "http://orders-refunds-api"
 ).rstrip("/")
 REQUEST_TIMEOUT = float(os.getenv("API_TIMEOUT_SECONDS", "10.0"))
+ALLOWED_HOSTS_ENV = os.getenv("MCP_ALLOWED_HOSTS", "*")
+
+if ALLOWED_HOSTS_ENV.strip() == "*":
+    transport_security = TransportSecuritySettings(enable_dns_rebinding_protection=False)
+else:
+    allowed_hosts = [h.strip() for h in ALLOWED_HOSTS_ENV.split(",") if h.strip()]
+    transport_security = TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=allowed_hosts,
+    )
 
 mcp = MCPServer("RefundsMCPServer")
 
@@ -134,13 +145,11 @@ async def healthz(_request: Request) -> JSONResponse:
     return JSONResponse({"status": "ok", "service": "refunds-mcp"})
 
 
-app = mcp.streamable_http_app(stateless_http=True, json_response=True)
+app = mcp.streamable_http_app()
 
 if __name__ == "__main__":
     mcp.run(
         transport="streamable-http",
         host="0.0.0.0",
         port=int(os.getenv("PORT", "8000")),
-        stateless_http=True,
-        json_response=True,
     )
