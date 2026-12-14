@@ -4,6 +4,9 @@ from typing import Optional
 
 from mcp.server.fastmcp import FastMCP
 from sqlalchemy import func
+from starlette.requests import Request
+from starlette.responses import PlainTextResponse
+import uvicorn
 
 from database import SessionLocal
 from models import OrderModel, OrderStatus, RefundModel, RefundStatus
@@ -11,7 +14,18 @@ from models import OrderModel, OrderStatus, RefundModel, RefundStatus
 MCP_HOST = os.getenv("MCP_HOST", "0.0.0.0")
 MCP_PORT = int(os.getenv("MCP_PORT", "8002"))
 
-mcp = FastMCP("Refunds MCP Server", host=MCP_HOST, port=MCP_PORT, streamable_http_path="/mcp")
+mcp = FastMCP(
+    "Refunds MCP Server",
+    host=MCP_HOST,
+    port=MCP_PORT,
+    streamable_http_path="/mcp",
+)
+
+
+@mcp.custom_route("/", methods=["GET", "HEAD"])
+@mcp.custom_route("/healthz", methods=["GET", "HEAD"])
+async def health_check(request: Request) -> PlainTextResponse:
+    return PlainTextResponse("ok", status_code=200)
 
 
 def _active_refunded_total(db, order_id: int) -> Decimal:
@@ -155,4 +169,6 @@ def update_refund_status(refund_id: int, status: str) -> dict:
 
 
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http")
+    app = mcp.streamable_http_app()
+    uvicorn.run(app, host=MCP_HOST, port=MCP_PORT)
+```[cite: 11]
