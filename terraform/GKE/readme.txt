@@ -12,3 +12,6 @@ gcloud container clusters get-credentials gke-3node-cluster --zone us-central1-a
 ## creates mysql db
 kubectl apply -f ../../backend_api/mysql-gke.yaml
 
+## deploy order and refund api
+kubectl apply -f ../../backend_api/order_refund/gke-orders-refunds.yaml
+
