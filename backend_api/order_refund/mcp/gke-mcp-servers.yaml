@@ -1,0 +1,209 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-mcp
+  namespace: default
+  labels:
+    app: orders-mcp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orders-mcp
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: orders-mcp
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: orders-mcp
+          image: us-central1-docker.pkg.dev/pivotal-keep-513920-k5/ravi-repo/orders-refunds-mcp:latest
+          imagePullPolicy: IfNotPresent
+          command: ["uvicorn", "orders_mcp_server:app", "--host", "0.0.0.0", "--port", "8000"]
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          env:
+            - name: ORDERS_API_BASE_URL
+              value: "http://orders-refunds-api"
+            - name: API_TIMEOUT_SECONDS
+              value: "10.0"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-mcp
+  namespace: default
+  labels:
+    app: orders-mcp
+spec:
+  type: ClusterIP
+  selector:
+    app: orders-mcp
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: orders-mcp-ingress
+  namespace: default
+  annotations:
+    kubernetes.io/ingress.class: "gce"
+    cloud.google.com/neg: '{"ingress": true}'
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /orders-mcp
+            pathType: Prefix
+            backend:
+              service:
+                name: orders-mcp
+                port:
+                  number: 80
+          - path: /healthz
+            pathType: Exact
+            backend:
+              service:
+                name: orders-mcp
+                port:
+                  number: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: refunds-mcp
+  namespace: default
+  labels:
+    app: refunds-mcp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: refunds-mcp
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: refunds-mcp
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: refunds-mcp
+          image: us-central1-docker.pkg.dev/pivotal-keep-513920-k5/ravi-repo/orders-refunds-mcp:latest
+          imagePullPolicy: IfNotPresent
+          command: ["uvicorn", "refunds_mcp_server:app", "--host", "0.0.0.0", "--port", "8000"]
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          env:
+            - name: REFUNDS_API_BASE_URL
+              value: "http://orders-refunds-api"
+            - name: API_TIMEOUT_SECONDS
+              value: "10.0"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: refunds-mcp
+  namespace: default
+  labels:
+    app: refunds-mcp
+spec:
+  type: ClusterIP
+  selector:
+    app: refunds-mcp
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: refunds-mcp-ingress
+  namespace: default
+  annotations:
+    kubernetes.io/ingress.class: "gce"
+    cloud.google.com/neg: '{"ingress": true}'
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /refunds-mcp
+            pathType: Prefix
+            backend:
+              service:
+                name: refunds-mcp
+                port:
+                  number: 80
+          - path: /healthz
+            pathType: Exact
+            backend:
+              service:
+                name: refunds-mcp
+                port:
+                  number: 80
