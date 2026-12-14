@@ -23,7 +23,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: orders-mcp
-          image: us-central1-docker.pkg.dev/pivotal-keep-513920-k5/ravi-repo/orders-mcp:latest
+          image: us-central1-docker.pkg.dev/pivotal-keep-513920-k5/ravi-repo/orders-mcp:v1.1
           imagePullPolicy: Always
           command: ["uvicorn", "orders_mcp_server:app", "--host", "0.0.0.0", "--port", "8000"]
           ports:
@@ -128,7 +128,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: refunds-mcp
-          image: us-central1-docker.pkg.dev/pivotal-keep-513920-k5/ravi-repo/refund-mcp:latest
+          image: us-central1-docker.pkg.dev/pivotal-keep-513920-k5/ravi-repo/refund-mcp:v1.1
           imagePullPolicy: Always
           command: ["uvicorn", "refunds_mcp_server:app", "--host", "0.0.0.0", "--port", "8000"]
           ports:
