@@ -16,5 +16,5 @@ kubectl apply -f /root/argocd/backend_api/mysql-gke.yaml
 kubectl apply -f /root/argocd/backend_api/order_refund/gke-orders-refunds.yaml
 
 ## deploy mcp
-kubectl apply -f /root/argocd/backend_api/order_refund/mcp_server/gke-mcp-servers.yaml
+kubectl apply -f /root/argocd/backend_api/order_refund/mcp/gke-mcp-servers.yaml
 
