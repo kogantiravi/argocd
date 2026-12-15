@@ -88,7 +88,7 @@ spec:
   rules:
     - http:
         paths:
-          - path: /orders-mcp
+          - path: /
             pathType: Prefix
             backend:
               service:
@@ -193,7 +193,7 @@ spec:
   rules:
     - http:
         paths:
-          - path: /refunds-mcp
+          - path: /
             pathType: Prefix
             backend:
               service:
