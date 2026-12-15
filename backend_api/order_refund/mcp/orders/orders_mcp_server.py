@@ -22,7 +22,7 @@ else:
         allowed_hosts=allowed_hosts,
     )
 
-mcp = MCPServer("OrdersMCPServer")
+mcp = MCPServer("OrdersMCPServer", transport_security=transport_security)
 
 
 # --- Domain Models (mirrored from orders-refunds-api schemas) ---
