@@ -24,7 +24,7 @@ else:
         allowed_hosts=allowed_hosts,
     )
 
-mcp = MCPServer("RefundsMCPServer", transport_security=transport_security)
+mcp = MCPServer("RefundsMCPServer")
 
 
 class RefundCreateInput(BaseModel):
@@ -145,11 +145,12 @@ async def healthz(_request: Request) -> JSONResponse:
     return JSONResponse({"status": "ok", "service": "refunds-mcp"})
 
 
-app = mcp.streamable_http_app()
+app = mcp.streamable_http_app(transport_security=transport_security)
 
 if __name__ == "__main__":
     mcp.run(
         transport="streamable-http",
         host="0.0.0.0",
         port=int(os.getenv("PORT", "8000")),
+        transport_security=transport_security,
     )
