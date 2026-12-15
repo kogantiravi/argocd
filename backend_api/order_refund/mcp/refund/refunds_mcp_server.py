@@ -24,7 +24,7 @@ else:
         allowed_hosts=allowed_hosts,
     )
 
-mcp = MCPServer("RefundsMCPServer")
+mcp = MCPServer("RefundsMCPServer", transport_security=transport_security)
 
 
 class RefundCreateInput(BaseModel):
